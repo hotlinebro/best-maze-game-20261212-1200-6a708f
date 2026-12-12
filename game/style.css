@@ -1,0 +1,83 @@
+/* Lantern Labyrinth — deep indigo stone, warm lantern amber, exit emerald. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 30% 0%, #23204d 0%, #14122e 55%, #0b0a1e 100%);
+  color: #f3ead2;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+#stage { max-width: 1280px; margin: 0 auto; padding: 14px 18px 18px; }
+#hud-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 12px; }
+#brand h1 {
+  font-size: 34px; letter-spacing: 4px; color: #ffd98a;
+  text-shadow: 0 0 18px rgba(255, 180, 60, .45), 0 2px 0 #6b4a12;
+}
+#tagline { font-style: italic; color: #c9bfe8; margin-top: 3px; font-size: 15px; }
+#stats { display: flex; gap: 10px; }
+.stat {
+  background: linear-gradient(180deg, #2c2760, #1d1a42);
+  border: 1px solid #574e9e; border-radius: 10px;
+  padding: 7px 14px 8px; text-align: center; min-width: 82px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.stat-label { display: block; font-size: 10px; letter-spacing: 2.5px; color: #a99fe0; font-family: Verdana, sans-serif; }
+.stat-value { display: block; font-size: 22px; font-weight: bold; color: #ffe9b0; font-variant-numeric: tabular-nums; }
+#play-area { display: flex; gap: 16px; align-items: flex-start; }
+#maze-wrap { position: relative; flex: none; }
+#maze {
+  display: block; border-radius: 14px;
+  border: 2px solid #574e9e;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 6px #191640, 0 0 42px rgba(255,170,50,.12);
+  background: #100e28;
+}
+#side { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 300px; }
+.panel {
+  background: linear-gradient(180deg, rgba(44,39,96,.92), rgba(25,22,64,.94));
+  border: 1px solid #574e9e; border-radius: 12px; padding: 10px 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.45);
+}
+.panel h2 { font-size: 15px; letter-spacing: 3px; color: #ffd98a; margin-bottom: 7px; }
+.panel h2 span { font-size: 11px; letter-spacing: 1px; color: #a99fe0; font-style: italic; }
+#minimap { display: block; width: 216px; height: 216px; margin: 0 auto; border-radius: 8px; border: 1px solid #3c3678; background: #0d0b24; }
+#map-progress { margin-top: 7px; font-size: 14px; color: #c9bfe8; font-style: italic; }
+#tools, #legend { list-style: none; font-size: 15px; line-height: 1.35; }
+#tools li { padding: 5px 0; border-bottom: 1px dashed rgba(169,159,224,.25); }
+#tools li:last-child { border-bottom: none; }
+#tools b {
+  display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center;
+  background: #ffd98a; color: #3a2a05; border-radius: 6px; margin-right: 8px;
+  font-family: Verdana, sans-serif; font-size: 13px;
+}
+#tools em { float: right; color: #8ef0b3; font-style: normal; font-weight: bold; }
+#tools small { display: block; margin-left: 30px; color: #a99fe0; font-size: 12.5px; }
+#legend li { padding: 3px 0; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 9px; vertical-align: -2px; }
+.sw.exit { background: #2ee66b; box-shadow: 0 0 10px #2ee66b; }
+.sw.key { background: #ffc93c; border-radius: 50%; }
+.sw.gem { background: #4dd8ff; transform: rotate(45deg); }
+.sw.trap { background: repeating-linear-gradient(45deg, #e5484d 0 3px, #5c1416 3px 6px); }
+.sw.portal { background: radial-gradient(circle, #ff9df3 0 35%, #8b3dff 70%); border-radius: 50%; }
+#controls { margin-top: 9px; color: #a99fe0; font-size: 13.5px; line-height: 1.5; }
+#banner {
+  position: absolute; inset: 0; border-radius: 14px;
+  background: rgba(11, 9, 32, .78);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px; gap: 14px;
+}
+#banner[hidden] { display: none; }
+#banner-title { font-size: 44px; letter-spacing: 3px; color: #ffd98a; text-shadow: 0 0 24px rgba(255,180,60,.55); }
+#banner-text { font-size: 18px; line-height: 1.55; color: #efe6ff; max-width: 560px; white-space: pre-line; }
+#banner-button {
+  font-family: Georgia, serif; font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  background: linear-gradient(180deg, #ffd98a, #f0a832); color: #3a2a05;
+  border: none; border-radius: 10px; padding: 13px 38px; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(240,168,50,.4);
+}
+#banner-button:hover { filter: brightness(1.08); }
+#toast {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: rgba(20, 17, 52, .94); border: 1px solid #ffd98a; color: #ffe9b0;
+  border-radius: 999px; padding: 9px 22px; font-size: 16px; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55);
+}
+#toast[hidden] { display: none; }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a maze that remembers your footsteps</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud-top">
+    <div id="brand">
+      <h1>LANTERN LABYRINTH</h1>
+      <p id="tagline">Find the glowing exit. Your map only fills where your lantern has been.</p>
+    </div>
+    <div id="stats" aria-label="Run statistics">
+      <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-value" id="stat-level">1 / 8</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="stat-time">0:00.0</span></div>
+      <div class="stat"><span class="stat-label">STEPS</span><span class="stat-value" id="stat-steps">0</span></div>
+      <div class="stat"><span class="stat-label">RUN</span><span class="stat-value" id="stat-run">1</span></div>
+      <div class="stat"><span class="stat-label">GEMS</span><span class="stat-value" id="stat-gems">0</span></div>
+      <div class="stat"><span class="stat-label">KEY</span><span class="stat-value" id="stat-key">—</span></div>
+    </div>
+  </header>
+
+  <section id="play-area">
+    <div id="maze-wrap">
+      <canvas id="maze" width="880" height="620"></canvas>
+      <div id="banner" hidden>
+        <h2 id="banner-title">Lantern Labyrinth</h2>
+        <p id="banner-text"></p>
+        <button id="banner-button" type="button">Start</button>
+      </div>
+      <div id="toast" hidden></div>
+    </div>
+
+    <aside id="side">
+      <div class="panel" id="map-panel">
+        <h2>MAP <span>fills as you explore</span></h2>
+        <canvas id="minimap" width="300" height="300"></canvas>
+        <p id="map-progress">Explored 0%</p>
+      </div>
+      <div class="panel" id="tools-panel">
+        <h2>TOOLS <span>keys 1 · 2 · 3</span></h2>
+        <ul id="tools">
+          <li><b>1</b> Compass pulse <em id="tool-compass">x3</em><small>briefly points to the exit</small></li>
+          <li><b>2</b> Chalk trail <em id="tool-chalk">x40</em><small>marks cells so wrong turns show</small></li>
+          <li><b>3</b> Wall hammer <em id="tool-hammer">x1</em><small>breaks one wall, changes the route</small></li>
+        </ul>
+      </div>
+      <div class="panel" id="legend-panel">
+        <h2>LEGEND</h2>
+        <ul id="legend">
+          <li><i class="sw exit"></i> Exit gate — reach it</li>
+          <li><i class="sw key"></i> Brass key — opens the gate</li>
+          <li><i class="sw gem"></i> Gem — +score, refills tools</li>
+          <li><i class="sw trap"></i> Spike trap — wrong turns cost +5s</li>
+          <li><i class="sw portal"></i> Portal pair — a shortcut, or a detour</li>
+        </ul>
+        <p id="controls">Move: WASD / arrows / click a cell<br>Space: compass pulse · R: restart run · P: pause</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
